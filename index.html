@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helper Bot</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  color:white;
+  background: radial-gradient(circle at top,#1f2a44,#0b1020);
+  overflow-x:hidden;
+}
+
+/* Glow effects */
+.glow {
+  position:absolute;
+  width:340px;
+  height:340px;
+  background:#5865F2;
+  filter:blur(130px);
+  opacity:0.25;
+  border-radius:50%;
+  animation:float 6s infinite ease-in-out;
+}
+
+.glow.two {
+  right:0;
+  top:250px;
+  background:#00d4ff;
+}
+
+@keyframes float {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-40px)}
+}
+
+/* Header */
+header {
+  text-align:center;
+  padding:90px 20px 40px;
+}
+
+h1 {
+  font-size:3.2rem;
+  margin:0;
+}
+
+p {
+  opacity:0.8;
+}
+
+/* Button */
+.button {
+  display:inline-block;
+  margin-top:18px;
+  padding:12px 20px;
+  background:#5865F2;
+  border-radius:10px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.2s;
+}
+
+.button:hover {
+  transform:scale(1.05);
+  background:#4752c4;
+}
+
+/* Status */
+.status {
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+}
+
+.dot {
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#2ecc71;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.4);opacity:0.5}
+  100%{transform:scale(1);opacity:1}
+}
+
+/* Cards */
+.container {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  padding:40px;
+}
+
+.card {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:12px;
+  width:260px;
+  backdrop-filter:blur(10px);
+  transition:0.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+}
+
+/* Sections */
+.section {
+  max-width:900px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.box {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:12px;
+  backdrop-filter:blur(10px);
+}
+
+/* Footer */
+footer {
+  text-align:center;
+  padding:30px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="glow two"></div>
+
+<!-- HEADER -->
+<header>
+  <h1>Helper Bot</h1>
+  <p>Moderation • Automation • Server Management</p>
+
+  <a class="button"
+  href="https://discord.com/oauth2/authorize?client_id=1522036101618073600&permissions=8&integration_type=0&scope=bot+applications.commands">
+  🚀 Invite Bot
+  </a>
+
+  <div class="status">
+    <div class="dot"></div>
+    <span id="statusText">Bot is ONLINE</span>
+  </div>
+</header>
+
+<!-- FEATURES -->
+<div class="container">
+  <div class="card">⚡ Moderation Tools</div>
+  <div class="card">🤖 Automation System</div>
+  <div class="card">🧠 Smart Commands</div>
+</div>
+
+<!-- PRIVACY -->
+<div class="section">
+  <div class="box">
+    <h2>🔒 Privacy Policy</h2>
+    <p><b>Last updated:</b> July 2, 2026</p>
+
+    <p>Helper Bot only stores data required for Discord functionality.</p>
+
+    <h3>Data collected:</h3>
+    <ul>
+      <li>User ID</li>
+      <li>Server ID</li>
+      <li>Channel ID</li>
+      <li>Command usage</li>
+    </ul>
+
+    <h3>We do NOT:</h3>
+    <ul>
+      <li>Sell or share data</li>
+      <li>Read private messages</li>
+      <li>Track personal activity</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TERMS -->
+<div class="section">
+  <div class="box">
+    <h2>📄 Terms of Service</h2>
+
+    <p>By using Helper Bot, you agree to follow Discord rules.</p>
+
+    <h3>Rules:</h3>
+    <ul>
+      <li>No abusing commands</li>
+      <li>No spam or exploits</li>
+      <li>No attempting to break the bot</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Helper Bot • Discord Assistant
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+// animated status (still kept, no dashboard)
+const statusMsgs = [
+"Bot is ONLINE",
+"Running smoothly",
+"All systems operational",
+"Connected to Discord",
+"Serving servers..."
+];
+
+let i = 0;
+setInterval(()=>{
+document.getElementById("statusText").innerText = statusMsgs[i % statusMsgs.length];
+i++;
+},2500);
+
+</script>
+
+</body>
+</html>
